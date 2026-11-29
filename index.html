@@ -353,6 +353,25 @@
       font-weight: 800;
     }
 
+    .btn-agregar-especial {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #fffdf9;
+      font-family: 'Fredoka', 'Segoe UI', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #7c3f12;
+    }
+
+    .btn-agregar-especial:active {
+      transform: translateY(1px);
+    }
+
     .columnas {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1288,6 +1307,10 @@
             </label>
           `).join("")}
         </div>
+
+        <button type="button" class="btn-agregar-especial" id="btn-add-esp-${base.id}" onclick="agregarEspecialDirecto('${base.id}')">
+          ➕ Agregar ${base.etiqueta} al pedido ($${base.precioBase})
+        </button>
       </div>
     `).join("");
   }
@@ -1330,9 +1353,45 @@
 
   function actualizarSubtotalEspecialVisual(baseObj) {
     const badge = document.getElementById(`subtotal-esp-${baseObj.id}`);
-    if (!badge) return;
+    const btn = document.getElementById(`btn-add-esp-${baseObj.id}`);
     const { subtotal } = calcularArmadoEspecial(baseObj);
-    badge.innerText = `Subtotal: $${subtotal}`;
+    if (badge) {
+      badge.innerText = `Subtotal: $${subtotal}`;
+    }
+    if (btn) {
+      btn.innerText = `➕ Agregar ${baseObj.etiqueta} al pedido ($${subtotal})`;
+    }
+  }
+
+  function limpiarEspecialPorId(baseId) {
+    const baseObj = CONFIG_CREPERIA.basesEspeciales.find(b => b.id === baseId);
+    const chkBase = document.querySelector(`.especial-base[data-base-id="${baseId}"]`);
+    const panel = document.getElementById(`builder-${baseId}`);
+
+    if (chkBase) chkBase.checked = false;
+    if (panel) {
+      panel.classList.remove("activo");
+      panel.querySelectorAll('input[type="checkbox"]').forEach(c => { c.checked = false; });
+    }
+    if (baseObj) {
+      actualizarSubtotalEspecialVisual(baseObj);
+    }
+  }
+
+  function agregarEspecialDirecto(baseId) {
+    const baseObj = CONFIG_CREPERIA.basesEspeciales.find(b => b.id === baseId);
+    if (!baseObj) return;
+
+    const armado = calcularArmadoEspecial(baseObj);
+    carrito.push({
+      tipo: "crepa",
+      textoVisual: `<strong>${armado.textoVisual}</strong>`,
+      textoWhatsApp: armado.textoWhatsApp,
+      precio: armado.subtotal
+    });
+
+    limpiarEspecialPorId(baseId);
+    renderCarrito();
   }
 
   function bindEventosEspeciales() {
