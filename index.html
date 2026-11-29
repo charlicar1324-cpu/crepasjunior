@@ -317,6 +317,42 @@
       line-height: 1.25;
     }
 
+    .especial-builder-panel {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      background: var(--tarjeta-suave);
+      border: 1.5px dashed var(--borde-canela);
+      border-radius: 12px;
+      min-width: 0;
+    }
+
+    .especial-builder-panel.activo {
+      display: block;
+    }
+
+    .especial-builder-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--texto-espresso);
+    }
+
+    .especial-subtotal-badge {
+      background: var(--tarjeta-beige);
+      color: #9a3412;
+      border: 1px solid var(--borde-suave);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
     .columnas {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -469,7 +505,7 @@
     }
 
     .extra-box {
-      background: var(--tarjeta-suave);
+      background: var(--tarjeta-beige);
       border: 1.5px dashed var(--borde-canela);
       border-radius: 10px;
       padding: 7px;
@@ -861,61 +897,7 @@
 
     <div class="titulo-seccion">📋 NUESTRO MENÚ ESPECIAL</div>
 
-    <div class="catalogo-grid">
-      <div class="producto-card">
-        <div class="producto-top">
-          <div class="producto-emoji">🥤</div>
-          <div>
-            <div class="producto-nombre">Frappés</div>
-          </div>
-        </div>
-
-        <div class="toque-frappe-box">
-          <span class="toque-frappe-label">✨ Elige tu frappé con:</span>
-          <div class="sabores-opciones">
-            <label class="sabor-pill">
-              <input type="radio" name="toque-frappe" value="Caramelo" checked>
-              <span>Caramelo</span>
-            </label>
-            <label class="sabor-pill">
-              <input type="radio" name="toque-frappe" value="Chocolate Hershey">
-              <span>Chocolate Hershey</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="sabores-box">
-          <span class="sabores-label">👇 Elige tu sabor favorito:</span>
-          <div class="sabores-opciones">
-            <label class="sabor-pill">
-              <input type="radio" name="sabor-frappe" value="Moca" checked>
-              <span>Moca</span>
-            </label>
-            <label class="sabor-pill">
-              <input type="radio" name="sabor-frappe" value="Red Velvet">
-              <span>Red Velvet</span>
-            </label>
-            <label class="sabor-pill">
-              <input type="radio" name="sabor-frappe" value="Blueberry">
-              <span>Blueberry</span>
-            </label>
-            <label class="sabor-pill">
-              <input type="radio" name="sabor-frappe" value="Mazapán">
-              <span>Mazapán</span>
-            </label>
-            <label class="sabor-pill">
-              <input type="radio" name="sabor-frappe" value="Yogurt Natural">
-              <span>Yogurt Natural</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="producto-footer">
-          <span class="producto-precio">$75</span>
-          <button class="btn-add-prod" onclick="agregarFrappe()">+ Agregar Frappé</button>
-        </div>
-      </div>
-    </div>
+    <div class="catalogo-grid" id="catalogo-dinamico"></div>
 
     <div style="text-align:center; margin-top:14px;">
       <a href="#seccion-crepas" class="enlace-crepas">
@@ -933,127 +915,17 @@
 
     <div class="especiales-crepa-box">
       <span class="especial-titulo">🥣🧇 Opciones Bowl Crepa y Waffle:</span>
-      <span class="especial-sub">También puedes armarlos con los ingredientes dulces de abajo (untable, fruta, topping y extras).</span>
-      <div class="especiales-grid">
-        <label class="check-item especial-item">
-          <input type="checkbox" class="especial-base" value="Bowl Crepa" data-precio="75">
-          <div class="cuadrito"></div>
-          <span>
-            🥣 Bowl Crepa
-            <small>Trozos de crepa con fresa, plátano y chocolate</small>
-            <span class="especial-precio">$75</span>
-          </span>
-        </label>
-
-        <label class="check-item especial-item">
-          <input type="checkbox" class="especial-base" value="Waffle" data-precio="55">
-          <div class="cuadrito"></div>
-          <span>
-            🧇 Waffle
-            <small>Crujiente por fuera, suave por dentro con fruta y topping</small>
-            <span class="especial-precio">Una fruta $55 • Dos frutas $65</span>
-          </span>
-        </label>
-      </div>
+      <span class="especial-sub">Marca Bowl Crepa o Waffle para armar ahí mismo su untable, fruta, topping y lechera o chocolate.</span>
+      <div class="especiales-grid" id="especiales-dinamicos"></div>
+      <div id="especiales-ingredientes-dinamicos"></div>
     </div>
 
     <div class="columnas">
       <!-- COLUMNA IZQUIERDA: SALADA -->
-      <div class="col-salada">
-        <div class="titulo-col">
-          <small>Crepa</small>
-          <strong>Salada</strong>
-          <span class="precio-col-badge">$80</span>
-        </div>
-
-        <label class="check-item">
-          <input type="checkbox" name="salada" value="Crepa de Boneles">
-          <div class="cuadrito"></div>
-          <span>Crepa de Boneles</span>
-        </label>
-
-        <label class="check-item">
-          <input type="checkbox" name="salada" value="Crepa Hawaiana">
-          <div class="cuadrito"></div>
-          <span>Crepa Hawaiana</span>
-        </label>
-
-        <div class="cinta-amarilla">Aderezos a elegir</div>
-        <span class="sub-nota">(Puedes elegir hasta dos)</span>
-
-        <div class="grid-2">
-          <label class="check-item"><input type="checkbox" class="aderezo" value="Ranch"><div class="cuadrito"></div><span>Ranch</span></label>
-          <label class="check-item"><input type="checkbox" class="aderezo" value="Catsup"><div class="cuadrito"></div><span>Catsup</span></label>
-          <label class="check-item"><input type="checkbox" class="aderezo" value="BBQ"><div class="cuadrito"></div><span>BBQ</span></label>
-          <label class="check-item"><input type="checkbox" class="aderezo" value="Valentina"><div class="cuadrito"></div><span>Valentina</span></label>
-          <label class="check-item"><input type="checkbox" class="aderezo" value="Mango Habanero"><div class="cuadrito"></div><span>Mango Hab.</span></label>
-        </div>
-      </div>
+      <div class="col-salada" id="col-salada-dinamica"></div>
 
       <!-- COLUMNA DERECHA: DULCE -->
-      <div class="col-dulce">
-        <div class="titulo-col">
-          <small>Crepa</small>
-          <strong>Dulce</strong>
-        </div>
-
-        <label class="check-item">
-          <input type="checkbox" name="dulce_tipo" value="Sencilla">
-          <div class="cuadrito"></div>
-          <span>Sencilla <small>($70 • 1 fruta)</small></span>
-        </label>
-        <label class="check-item">
-          <input type="checkbox" name="dulce_tipo" value="Combinada">
-          <div class="cuadrito"></div>
-          <span>Combinada <small>($80 • 2 frutas)</small></span>
-        </label>
-
-        <div class="cinta-amarilla">Untable</div>
-        <span class="sub-nota">Sencilla: 1 untable incluido (+$5 c/ untable extra) • Combinada: hasta 2 untables incluidos</span>
-        <label class="check-item"><input type="checkbox" class="untable" value="Nutella"><div class="cuadrito"></div><span>Nutella</span></label>
-        <label class="check-item"><input type="checkbox" class="untable" value="Queso Filadelfia"><div class="cuadrito"></div><span>Queso Filadelfia</span></label>
-        <label class="check-item"><input type="checkbox" class="untable" value="Zarzamora"><div class="cuadrito"></div><span>Zarzamora</span></label>
-        <label class="check-item"><input type="checkbox" class="untable" value="Combinada Especial"><div class="cuadrito"></div><span>Combinada Especial</span></label>
-
-        <div class="cinta-amarilla">Fruta a elegir</div>
-        <span class="sub-nota">(1 en sencilla / hasta 2 en combinada)</span>
-        <div class="grid-2">
-          <label class="check-item"><input type="checkbox" class="fruta" value="Plátano"><div class="cuadrito"></div><span>Plátano</span></label>
-          <label class="check-item"><input type="checkbox" class="fruta" value="Fresa"><div class="cuadrito"></div><span>Fresa</span></label>
-          <label class="check-item"><input type="checkbox" class="fruta" value="Durazno"><div class="cuadrito"></div><span>Durazno</span></label>
-          <label class="check-item"><input type="checkbox" class="fruta" value="Uva"><div class="cuadrito"></div><span>Uva</span></label>
-        </div>
-
-        <div class="cinta-amarilla">Topping</div>
-        <span class="sub-nota">(1 incluido • Extra +$5 c/u)</span>
-        <div class="grid-2">
-          <label class="check-item"><input type="checkbox" class="topping" value="Coco Rayado"><div class="cuadrito"></div><span>Coco Rayado</span></label>
-          <label class="check-item"><input type="checkbox" class="topping" value="Froot Loops"><div class="cuadrito"></div><span>Flot Lups</span></label>
-          <label class="check-item"><input type="checkbox" class="topping" value="Bombones"><div class="cuadrito"></div><span>Bombones</span></label>
-          <label class="check-item"><input type="checkbox" class="topping" value="Nuez"><div class="cuadrito"></div><span>Nuez</span></label>
-          <label class="check-item"><input type="checkbox" class="topping" value="Oreo"><div class="cuadrito"></div><span>Oreo</span></label>
-          <label class="check-item"><input type="checkbox" class="topping" value="Chocokrispis"><div class="cuadrito"></div><span>Chocokrispis</span></label>
-        </div>
-
-        <div class="extra-box">
-          <label class="check-item" style="margin-bottom:6px;">
-            <input type="checkbox" id="kinder-delice" value="Kinder Delice (+$17)" data-precio="17">
-            <div class="cuadrito"></div>
-            <span>Kinder Delice <span class="precio-extra">+$17</span></span>
-          </label>
-          <label class="check-item" style="margin:0;">
-            <input type="checkbox" id="extra-helado" value="Helado (+$17)" data-precio="17">
-            <div class="cuadrito"></div>
-            <span>Helado <span class="precio-extra">+$17</span></span>
-          </label>
-        </div>
-
-        <div class="cinta-amarilla">¿Con qué va tu crepa?</div>
-        <div class="grid-2">
-          <label class="check-item"><input type="checkbox" class="baño" value="Lechera"><div class="cuadrito"></div><span>Lechera</span></label>
-          <label class="check-item"><input type="checkbox" class="baño" value="Chocolate"><div class="cuadrito"></div><span>Chocolate</span></label>
-        </div>
-      </div>
+      <div class="col-dulce" id="col-dulce-dinamica"></div>
     </div>
 
     <button class="btn btn-agregar" onclick="agregarCrepa()">➕ Agregar esta crepa al pedido</button>
@@ -1170,14 +1042,455 @@
   const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   const TELEFONO_NEGOCIO = "7299148122";
-  const PRECIO_CREPA_SALADA = 80;
   const CLAVE_COCINA = "1234"; // <-- Cambia aquí la contraseña para entrar a cocina.html
 
   // Datos de cuenta para transferencia
   const MP_TITULAR = "Evelin Alcantara Romero";
   const MP_CLABE = "4152 3146 8467 4297";
 
+  // ==========================================
+  // CONFIGURACIÓN CENTRALIZADA DE MENÚ Y CREPAS
+  // Edita aquí precios, productos e ingredientes
+  // ==========================================
+  const CONFIG_CREPERIA = {
+    productosEspeciales: [
+      {
+        id: "frappe",
+        emoji: "🥤",
+        nombre: "Frappés",
+        etiquetaBoton: "+ Agregar Frappé",
+        precio: 75,
+        toquesLabel: "✨ Elige tu frappé con:",
+        toques: ["Caramelo", "Chocolate Hershey"],
+        saboresLabel: "👇 Elige tu sabor favorito:",
+        sabores: ["Moca", "Red Velvet", "Blueberry", "Mazapán", "Yogurt Natural"]
+      }
+    ],
+    basesEspeciales: [
+      {
+        id: "bowl-crepa",
+        value: "Bowl Crepa",
+        etiqueta: "🥣 Bowl Crepa",
+        descripcion: "Trozos de crepa con fresa, plátano y chocolate",
+        precioTexto: "$75",
+        precioBase: 75
+      },
+      {
+        id: "waffle",
+        value: "Waffle",
+        etiqueta: "🧇 Waffle",
+        descripcion: "Crujiente por fuera, suave por dentro con fruta y topping",
+        precioTexto: "Una fruta $55 • Dos frutas $65",
+        precioBase: 55,
+        precioDosFrutas: 65
+      }
+    ],
+    salada: {
+      precio: 80,
+      maxAderezos: 2,
+      opciones: ["Crepa de Boneles", "Crepa Hawaiana"],
+      aderezos: [
+        { value: "Ranch", texto: "Ranch" },
+        { value: "Catsup", texto: "Catsup" },
+        { value: "BBQ", texto: "BBQ" },
+        { value: "Valentina", texto: "Valentina" },
+        { value: "Mango Habanero", texto: "Mango Hab." }
+      ]
+    },
+    dulce: {
+      precioSencilla: 70,
+      precioCombinada: 80,
+      costoExtraUnitario: 5,
+      toppingsIncluidos: 1,
+      untables: [
+        "Nutella",
+        "Queso Filadelfia",
+        "Zarzamora",
+        "Combinada Especial"
+      ],
+      frutas: [
+        "Plátano",
+        "Fresa",
+        "Durazno",
+        "Uva"
+      ],
+      toppings: [
+        { value: "Coco Rayado", texto: "Coco Rayado" },
+        { value: "Froot Loops", texto: "Flot Lups" },
+        { value: "Bombones", texto: "Bombones" },
+        { value: "Nuez", texto: "Nuez" },
+        { value: "Oreo", texto: "Oreo" },
+        { value: "Chocokrispis", texto: "Chocokrispis" }
+      ],
+      extras: [
+        { id: "kinder-delice", value: "Kinder Delice (+$17)", nombre: "Kinder Delice", precio: 17 },
+        { id: "extra-helado", value: "Helado (+$17)", nombre: "Helado", precio: 17 }
+      ],
+      banos: [
+        "Lechera",
+        "Chocolate"
+      ]
+    }
+  };
+
   let carrito = [];
+
+  function renderMenuYCrepasDinamicos() {
+    renderCatalogoProductos();
+    renderBasesEspeciales();
+    renderColumnaSalada();
+    renderColumnaDulce();
+    bindEventosEspeciales();
+    bindEventosAderezos();
+  }
+
+  function renderCatalogoProductos() {
+    const contenedor = document.getElementById("catalogo-dinamico");
+    if (!contenedor) return;
+
+    contenedor.innerHTML = CONFIG_CREPERIA.productosEspeciales.map((prod, idx) => {
+      const toquesHtml = prod.toques && prod.toques.length
+        ? `
+          <div class="toque-frappe-box">
+            <span class="toque-frappe-label">${prod.toquesLabel || "✨ Elige tu toque:"}</span>
+            <div class="sabores-opciones">
+              ${prod.toques.map((t, i) => `
+                <label class="sabor-pill">
+                  <input type="radio" name="toque-${prod.id}" value="${t}" ${i === 0 ? "checked" : ""}>
+                  <span>${t}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        `
+        : "";
+
+      const saboresHtml = prod.sabores && prod.sabores.length
+        ? `
+          <div class="sabores-box">
+            <span class="sabores-label">${prod.saboresLabel || "👇 Elige tu sabor favorito:"}</span>
+            <div class="sabores-opciones">
+              ${prod.sabores.map((s, i) => `
+                <label class="sabor-pill">
+                  <input type="radio" name="sabor-${prod.id}" value="${s}" ${i === 0 ? "checked" : ""}>
+                  <span>${s}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        `
+        : "";
+
+      return `
+        <div class="producto-card">
+          <div class="producto-top">
+            <div class="producto-emoji">${prod.emoji}</div>
+            <div>
+              <div class="producto-nombre">${prod.nombre}</div>
+            </div>
+          </div>
+          ${toquesHtml}
+          ${saboresHtml}
+          <div class="producto-footer">
+            <span class="producto-precio">$${prod.precio}</span>
+            <button type="button" class="btn-add-prod" onclick="agregarProductoCatalogo(${idx})">${prod.etiquetaBoton || `+ Agregar ${prod.nombre}`}</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderBasesEspeciales() {
+    const contenedor = document.getElementById("especiales-dinamicos");
+    const panelesCont = document.getElementById("especiales-ingredientes-dinamicos");
+    if (!contenedor || !panelesCont) return;
+
+    const { costoExtraUnitario, toppingsIncluidos, untables, frutas, toppings, extras, banos } = CONFIG_CREPERIA.dulce;
+
+    contenedor.innerHTML = CONFIG_CREPERIA.basesEspeciales.map(base => `
+      <label class="check-item especial-item">
+        <input type="checkbox" class="especial-base" data-base-id="${base.id}" value="${base.value}" data-precio="${base.precioBase}">
+        <div class="cuadrito"></div>
+        <span>
+          ${base.etiqueta}
+          <small>${base.descripcion}</small>
+          <span class="especial-precio">${base.precioTexto}</span>
+        </span>
+      </label>
+    `).join("");
+
+    panelesCont.innerHTML = CONFIG_CREPERIA.basesEspeciales.map(base => `
+      <div id="builder-${base.id}" class="especial-builder-panel" data-base-id="${base.id}">
+        <div class="especial-builder-header">
+          <span>Armar ${base.etiqueta}:</span>
+          <span class="especial-subtotal-badge" id="subtotal-esp-${base.id}">Subtotal: $${base.precioBase}</span>
+        </div>
+
+        <div class="cinta-amarilla" style="margin-top:6px;">Untable</div>
+        <span class="sub-nota">1 incluido (+$${costoExtraUnitario} c/ untable extra • Combinada Especial incluye hasta 2)</span>
+        <div class="grid-2">
+          ${untables.map(u => `
+            <label class="check-item">
+              <input type="checkbox" class="esp-untable-${base.id}" value="${u}">
+              <div class="cuadrito"></div>
+              <span>${u}</span>
+            </label>
+          `).join("")}
+        </div>
+
+        <div class="cinta-amarilla">Fruta a elegir</div>
+        <span class="sub-nota">${base.id === "waffle" ? "(1 fruta $55 • 2 frutas $65)" : "(Elige tus frutas)"}</span>
+        <div class="grid-2">
+          ${frutas.map(f => `
+            <label class="check-item">
+              <input type="checkbox" class="esp-fruta-${base.id}" value="${f}">
+              <div class="cuadrito"></div>
+              <span>${f}</span>
+            </label>
+          `).join("")}
+        </div>
+
+        <div class="cinta-amarilla">Topping</div>
+        <span class="sub-nota">(${toppingsIncluidos} incluido • Extra +$${costoExtraUnitario} c/u)</span>
+        <div class="grid-2">
+          ${toppings.map(t => `
+            <label class="check-item">
+              <input type="checkbox" class="esp-topping-${base.id}" value="${t.value}">
+              <div class="cuadrito"></div>
+              <span>${t.texto}</span>
+            </label>
+          `).join("")}
+        </div>
+
+        <div class="extra-box">
+          ${extras.map((ex, idx) => `
+            <label class="check-item" style="margin-bottom:${idx === extras.length - 1 ? "0" : "6px"};">
+              <input type="checkbox" class="esp-extra-${base.id}" value="${ex.value}" data-nombre="${ex.nombre}" data-precio="${ex.precio}">
+              <div class="cuadrito"></div>
+              <span>${ex.nombre} <span class="precio-extra">+$${ex.precio}</span></span>
+            </label>
+          `).join("")}
+        </div>
+
+        <div class="cinta-amarilla">¿Con qué va tu crepa / base?</div>
+        <div class="grid-2">
+          ${banos.map(b => `
+            <label class="check-item">
+              <input type="checkbox" class="esp-bano-${base.id}" value="${b}">
+              <div class="cuadrito"></div>
+              <span>${b}</span>
+            </label>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function calcularArmadoEspecial(baseObj) {
+    const baseId = baseObj.id;
+    const panel = document.getElementById(`builder-${baseId}`);
+    const untables = panel ? Array.from(panel.querySelectorAll(`.esp-untable-${baseId}:checked`)).map(el => el.value) : [];
+    const frutas = panel ? Array.from(panel.querySelectorAll(`.esp-fruta-${baseId}:checked`)).map(el => el.value) : [];
+    const toppings = panel ? Array.from(panel.querySelectorAll(`.esp-topping-${baseId}:checked`)).map(el => el.value) : [];
+    const extrasSel = panel ? Array.from(panel.querySelectorAll(`.esp-extra-${baseId}:checked`)).map(el => ({
+      nombre: el.dataset.nombre || el.value,
+      precio: Number(el.dataset.precio || 0)
+    })) : [];
+    const banos = panel ? Array.from(panel.querySelectorAll(`.esp-bano-${baseId}:checked`)).map(el => el.value) : [];
+
+    let precioBase = Number(baseObj.precioBase || 0);
+    let etiqueta = baseObj.etiqueta;
+
+    if (baseId === "waffle") {
+      const esDosFrutas = frutas.length >= 2;
+      precioBase = esDosFrutas ? Number(baseObj.precioDosFrutas || 65) : Number(baseObj.precioBase || 55);
+      etiqueta = esDosFrutas ? "🧇 Waffle (2 frutas)" : "🧇 Waffle (1 fruta)";
+    }
+
+    const untablesIncluidos = untables.includes("Combinada Especial") ? 2 : 1;
+    const armado = construirDetalleDulce(
+      etiqueta,
+      precioBase,
+      untablesIncluidos,
+      untables,
+      frutas,
+      toppings,
+      extrasSel,
+      banos
+    );
+
+    return { ...armado, untables, frutas, toppings, extrasSel, banos };
+  }
+
+  function actualizarSubtotalEspecialVisual(baseObj) {
+    const badge = document.getElementById(`subtotal-esp-${baseObj.id}`);
+    if (!badge) return;
+    const { subtotal } = calcularArmadoEspecial(baseObj);
+    badge.innerText = `Subtotal: $${subtotal}`;
+  }
+
+  function bindEventosEspeciales() {
+    CONFIG_CREPERIA.basesEspeciales.forEach(baseObj => {
+      const chkBase = document.querySelector(`.especial-base[data-base-id="${baseObj.id}"]`);
+      const panel = document.getElementById(`builder-${baseObj.id}`);
+      if (!chkBase || !panel) return;
+
+      const syncPanel = () => {
+        if (chkBase.checked) {
+          panel.classList.add("activo");
+          actualizarSubtotalEspecialVisual(baseObj);
+        } else {
+          panel.classList.remove("activo");
+          panel.querySelectorAll('input[type="checkbox"]').forEach(c => { c.checked = false; });
+          actualizarSubtotalEspecialVisual(baseObj);
+        }
+      };
+
+      chkBase.addEventListener("change", syncPanel);
+      panel.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+        chk.addEventListener("change", () => actualizarSubtotalEspecialVisual(baseObj));
+      });
+    });
+  }
+
+  function renderColumnaSalada() {
+    const contenedor = document.getElementById("col-salada-dinamica");
+    if (!contenedor) return;
+
+    const { precio, maxAderezos, opciones, aderezos } = CONFIG_CREPERIA.salada;
+
+    contenedor.innerHTML = `
+      <div class="titulo-col">
+        <small>Crepa</small>
+        <strong>Salada</strong>
+        <span class="precio-col-badge">$${precio}</span>
+      </div>
+
+      ${opciones.map(op => `
+        <label class="check-item">
+          <input type="checkbox" name="salada" value="${op}">
+          <div class="cuadrito"></div>
+          <span>${op}</span>
+        </label>
+      `).join("")}
+
+      <div class="cinta-amarilla">Aderezos a elegir</div>
+      <span class="sub-nota">(Puedes elegir hasta ${maxAderezos})</span>
+
+      <div class="grid-2">
+        ${aderezos.map(ad => `
+          <label class="check-item">
+            <input type="checkbox" class="aderezo" value="${ad.value}">
+            <div class="cuadrito"></div>
+            <span>${ad.texto}</span>
+          </label>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderColumnaDulce() {
+    const contenedor = document.getElementById("col-dulce-dinamica");
+    if (!contenedor) return;
+
+    const {
+      precioSencilla,
+      precioCombinada,
+      costoExtraUnitario,
+      toppingsIncluidos,
+      untables,
+      frutas,
+      toppings,
+      extras,
+      banos
+    } = CONFIG_CREPERIA.dulce;
+
+    contenedor.innerHTML = `
+      <div class="titulo-col">
+        <small>Crepa</small>
+        <strong>Dulce</strong>
+      </div>
+
+      <label class="check-item">
+        <input type="checkbox" name="dulce_tipo" value="Sencilla">
+        <div class="cuadrito"></div>
+        <span>Sencilla <small>($${precioSencilla} • 1 fruta)</small></span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" name="dulce_tipo" value="Combinada">
+        <div class="cuadrito"></div>
+        <span>Combinada <small>($${precioCombinada} • 2 frutas)</small></span>
+      </label>
+
+      <div class="cinta-amarilla">Untable</div>
+      <span class="sub-nota">Sencilla: 1 untable incluido (+$${costoExtraUnitario} c/ untable extra) • Combinada: hasta 2 untables incluidos</span>
+      ${untables.map(u => `
+        <label class="check-item">
+          <input type="checkbox" class="untable" value="${u}">
+          <div class="cuadrito"></div>
+          <span>${u}</span>
+        </label>
+      `).join("")}
+
+      <div class="cinta-amarilla">Fruta a elegir</div>
+      <span class="sub-nota">(1 en sencilla / hasta 2 en combinada)</span>
+      <div class="grid-2">
+        ${frutas.map(f => `
+          <label class="check-item">
+            <input type="checkbox" class="fruta" value="${f}">
+            <div class="cuadrito"></div>
+            <span>${f}</span>
+          </label>
+        `).join("")}
+      </div>
+
+      <div class="cinta-amarilla">Topping</div>
+      <span class="sub-nota">(${toppingsIncluidos} incluido • Extra +$${costoExtraUnitario} c/u)</span>
+      <div class="grid-2">
+        ${toppings.map(t => `
+          <label class="check-item">
+            <input type="checkbox" class="topping" value="${t.value}">
+            <div class="cuadrito"></div>
+            <span>${t.texto}</span>
+          </label>
+        `).join("")}
+      </div>
+
+      <div class="extra-box">
+        ${extras.map((ex, idx) => `
+          <label class="check-item" style="margin-bottom:${idx === extras.length - 1 ? "0" : "6px"};">
+            <input type="checkbox" id="${ex.id}" value="${ex.value}" data-precio="${ex.precio}">
+            <div class="cuadrito"></div>
+            <span>${ex.nombre} <span class="precio-extra">+$${ex.precio}</span></span>
+          </label>
+        `).join("")}
+      </div>
+
+      <div class="cinta-amarilla">¿Con qué va tu crepa?</div>
+      <div class="grid-2">
+        ${banos.map(b => `
+          <label class="check-item">
+            <input type="checkbox" class="baño" value="${b}">
+            <div class="cuadrito"></div>
+            <span>${b}</span>
+          </label>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function bindEventosAderezos() {
+    const limite = CONFIG_CREPERIA.salada.maxAderezos;
+    document.querySelectorAll('.aderezo').forEach(chk => {
+      chk.addEventListener('change', () => {
+        const seleccionados = document.querySelectorAll('.aderezo:checked');
+        if (seleccionados.length > limite) {
+          chk.checked = false;
+          alert(`Solo puedes elegir hasta ${limite} aderezos para tu crepa salada.`);
+        }
+      });
+    });
+  }
 
   function obtenerTotalCarrito() {
     return carrito.reduce((acc, item) => acc + item.precio, 0);
@@ -1341,6 +1654,7 @@
   }
 
   window.addEventListener('DOMContentLoaded', () => {
+    renderMenuYCrepasDinamicos();
     actualizarDatosTransferencia();
     togglePagoEfectivo();
     toggleTipoEntrega();
@@ -1348,45 +1662,53 @@
       "Toca 'Mi ubicación GPS' o marca directamente tu casa en el mapa.";
   });
 
-  function agregarFrappe() {
-    const saborSeleccionado = document.querySelector('input[name="sabor-frappe"]:checked');
-    const toqueSeleccionado = document.querySelector('input[name="toque-frappe"]:checked');
-    const sabor = saborSeleccionado ? saborSeleccionado.value : "Moca";
-    const toque = toqueSeleccionado ? toqueSeleccionado.value : "Caramelo";
+  function agregarProductoCatalogo(idx) {
+    const prod = CONFIG_CREPERIA.productosEspeciales[idx];
+    if (!prod) return;
+
+    const sabor = document.querySelector(`input[name="sabor-${prod.id}"]:checked`)?.value || "";
+    const toque = document.querySelector(`input[name="toque-${prod.id}"]:checked`)?.value || "";
+
+    const partesVisual = [sabor, toque ? `con ${toque}` : ""].filter(Boolean);
+    const sufijoVisual = partesVisual.length ? ` (${partesVisual.join(" • ")})` : "";
+
+    const partesWA = [
+      sabor ? `sabor ${sabor}` : "",
+      toque ? `(con *${toque}*)` : ""
+    ].filter(Boolean).join(" ");
 
     carrito.push({
       tipo: "catalogo",
-      textoVisual: `<strong>🥤 Frappé (${sabor} • con ${toque})</strong> ($75)`,
-      textoWhatsApp: `*Frappé sabor ${sabor}* (con *${toque}*) ($75)`,
-      precio: 75
+      textoVisual: `<strong>${prod.emoji} ${prod.nombre}${sufijoVisual}</strong> ($${prod.precio})`,
+      textoWhatsApp: `*${prod.nombre} ${partesWA}* ($${prod.precio})`.replace(/\s+/g, " ").trim(),
+      precio: prod.precio
     });
     renderCarrito();
   }
-
-  document.querySelectorAll('.aderezo').forEach(chk => {
-    chk.addEventListener('change', () => {
-      const seleccionados = document.querySelectorAll('.aderezo:checked');
-      if (seleccionados.length > 2) {
-        chk.checked = false;
-        alert("Solo puedes elegir hasta 2 aderezos para tu crepa salada.");
-      }
-    });
-  });
 
   function obtenerValores(selector) {
     return Array.from(document.querySelectorAll(selector + ':checked')).map(el => el.value);
   }
 
-  function construirDetalleDulce(etiquetaBase, precioBase, untablesIncluidos, untables, frutas, toppings, kinder, helado, banos) {
+  function obtenerExtrasSeleccionados() {
+    return CONFIG_CREPERIA.dulce.extras.filter(ex => {
+      const el = document.getElementById(ex.id);
+      return el && el.checked;
+    });
+  }
+
+  function construirDetalleDulce(etiquetaBase, precioBase, untablesIncluidos, untables, frutas, toppings, extrasSel, banos) {
+    const costoExtraUnit = CONFIG_CREPERIA.dulce.costoExtraUnitario;
+    const toppingsIncl = CONFIG_CREPERIA.dulce.toppingsIncluidos;
+
     const untablesExtraCount = Math.max(0, untables.length - untablesIncluidos);
-    const costoUntablesExtra = untablesExtraCount * 5;
+    const costoUntablesExtra = untablesExtraCount * costoExtraUnit;
 
-    const toppingsExtraCount = Math.max(0, toppings.length - 1);
-    const costoToppingsExtra = toppingsExtraCount * 5;
+    const toppingsExtraCount = Math.max(0, toppings.length - toppingsIncl);
+    const costoToppingsExtra = toppingsExtraCount * costoExtraUnit;
 
-    const costoKinder = kinder ? 17 : 0;
-    const costoHelado = helado ? 17 : 0;
-    const subtotal = precioBase + costoUntablesExtra + costoToppingsExtra + costoKinder + costoHelado;
+    const costoExtras = extrasSel.reduce((acc, ex) => acc + Number(ex.precio || 0), 0);
+    const subtotal = precioBase + costoUntablesExtra + costoToppingsExtra + costoExtras;
 
     let detalles = [`  • Base: ${etiquetaBase}`];
     if (untables.length) {
@@ -1405,10 +1727,8 @@
       );
     }
 
-    let extrasLista = [];
-    if (kinder) extrasLista.push("Kinder Delice (+$17)");
-    if (helado) extrasLista.push("Helado (+$17)");
-    if (extrasLista.length) detalles.push(`  • Extra: ${extrasLista.join(" + ")}`);
+    const extrasEtiquetas = extrasSel.map(ex => `${ex.nombre} (+$${ex.precio})`);
+    if (extrasEtiquetas.length) detalles.push(`  • Extra: ${extrasEtiquetas.join(" + ")}`);
     if (banos.length) detalles.push(`  • Baño: ${banos.join(", ")}`);
 
     let resumenIngredientes = [];
@@ -1421,7 +1741,7 @@
     }
     if (frutas.length) resumenIngredientes.push(`Fruta: ${frutas.join(" + ")}`);
     if (toppings.length) resumenIngredientes.push(`Topping: ${toppings.join(", ")}`);
-    if (extrasLista.length) resumenIngredientes.push(extrasLista.join(", "));
+    if (extrasEtiquetas.length) resumenIngredientes.push(extrasEtiquetas.join(", "));
     if (banos.length) resumenIngredientes.push(`Baño: ${banos.join(", ")}`);
 
     const textoVisual = `${etiquetaBase}${resumenIngredientes.length ? ` (${resumenIngredientes.join(" • ")})` : ""} ($${subtotal})`;
@@ -1438,14 +1758,13 @@
     const untables = obtenerValores('.untable');
     const frutas = obtenerValores('.fruta');
     const toppings = obtenerValores('.topping');
-    const kinder = document.getElementById('kinder-delice').checked;
-    const helado = document.getElementById('extra-helado').checked;
+    const extrasSel = obtenerExtrasSeleccionados();
     const banos = obtenerValores('.baño');
 
-    const tieneIngredientesDulces = untables.length > 0 || frutas.length > 0 || toppings.length > 0 || kinder || helado || banos.length > 0;
+    const tieneIngredientesDulces = untables.length > 0 || frutas.length > 0 || toppings.length > 0 || extrasSel.length > 0 || banos.length > 0;
     const hayEspecial = especialesChecked.length > 0;
     const haySalada = saladas.length > 0 || aderezos.length > 0;
-    const hayCrepaDulce = dulceTipo.length > 0 || (!hayEspecial && tieneIngredientesDulces);
+    const hayCrepaDulce = dulceTipo.length > 0 || tieneIngredientesDulces;
 
     if (!hayEspecial && !haySalada && !hayCrepaDulce) {
       alert("Tacha al menos una opción en el volante antes de agregar.");
@@ -1457,34 +1776,14 @@
     let bloquesWA = [];
 
     if (hayEspecial) {
-      especialesChecked.forEach((el, idx) => {
-        const nombreEsp = el.value;
-        let precioBaseEsp = Number(el.dataset.precio || 0);
-        let etiquetaEsp = nombreEsp === "Bowl Crepa" ? "🥣 Bowl Crepa" : "🧇 Waffle";
-
-        const aplicarDulceAqui = !hayCrepaDulce && idx === 0;
-        const frutasAplicadas = aplicarDulceAqui ? frutas : [];
-
-        if (nombreEsp === "Waffle") {
-          const esDosFrutas = dulceTipo.includes("Combinada") || frutasAplicadas.length >= 2;
-          precioBaseEsp = esDosFrutas ? 65 : 55;
-          etiquetaEsp = esDosFrutas ? "🧇 Waffle (2 frutas)" : "🧇 Waffle (1 fruta)";
-        }
-
-        const untablesIncluidosEsp = (dulceTipo.includes("Combinada") || untables.includes("Combinada Especial")) ? 2 : 1;
-
-        const armado = construirDetalleDulce(
-          etiquetaEsp,
-          precioBaseEsp,
-          untablesIncluidosEsp,
-          aplicarDulceAqui ? untables : [],
-          frutasAplicadas,
-          aplicarDulceAqui ? toppings : [],
-          aplicarDulceAqui ? kinder : false,
-          aplicarDulceAqui ? helado : false,
-          aplicarDulceAqui ? banos : []
-        );
-
+      especialesChecked.forEach(el => {
+        const baseId = el.dataset.baseId;
+        const baseObj = CONFIG_CREPERIA.basesEspeciales.find(b => b.id === baseId) || {
+          id: baseId,
+          etiqueta: el.value,
+          precioBase: Number(el.dataset.precio || 0)
+        };
+        const armado = calcularArmadoEspecial(baseObj);
         precioTotalItem += armado.subtotal;
         lineasVisual.push(armado.textoVisual);
         bloquesWA.push(armado.textoWhatsApp);
@@ -1492,18 +1791,30 @@
     }
 
     if (haySalada) {
+      const precioSalada = CONFIG_CREPERIA.salada.precio;
+      const cantidadSaladas = Math.max(1, saladas.length);
+      const subtotalSalada = precioSalada * cantidadSaladas;
       const tipoSalada = saladas.join(", ") || "Base salada";
-      let detallesSalada = [`  • Base: ${tipoSalada}`];
-      if (aderezos.length) detallesSalada.push(`  • Aderezos: ${aderezos.join(", ")}`);
 
-      precioTotalItem += PRECIO_CREPA_SALADA;
-      lineasVisual.push(`Crepa Salada: ${tipoSalada}${aderezos.length ? ` | Aderezos: ${aderezos.join(", ")}` : ""} ($${PRECIO_CREPA_SALADA})`);
-      bloquesWA.push(`*Crepa Salada* ($${PRECIO_CREPA_SALADA})\n${detallesSalada.join("\n")}`);
+      let detallesSalada = [
+        `  • Base (${cantidadSaladas}): ${tipoSalada}`
+      ];
+      if (aderezos.length) {
+        detallesSalada.push(`  • Aderezos: ${aderezos.join(", ")}`);
+      }
+
+      precioTotalItem += subtotalSalada;
+      lineasVisual.push(
+        `Crepa Salada (${cantidadSaladas}): ${tipoSalada}${aderezos.length ? ` | Aderezos: ${aderezos.join(", ")}` : ""} ($${subtotalSalada})`
+      );
+      bloquesWA.push(
+        `*Crepa Salada x${cantidadSaladas}* ($${subtotalSalada})\n${detallesSalada.join("\n")}`
+      );
     }
 
     if (hayCrepaDulce) {
       const esCombinada = dulceTipo.includes("Combinada") || frutas.length >= 2;
-      const baseDulce = esCombinada ? 80 : 70;
+      const baseDulce = esCombinada ? CONFIG_CREPERIA.dulce.precioCombinada : CONFIG_CREPERIA.dulce.precioSencilla;
       const etiquetaTipo = esCombinada ? "Crepa Dulce Combinada" : "Crepa Dulce Sencilla";
       const untablesIncluidos = (esCombinada || untables.includes("Combinada Especial")) ? 2 : 1;
 
@@ -1514,8 +1825,7 @@
         untables,
         frutas,
         toppings,
-        kinder,
-        helado,
+        extrasSel,
         banos
       );
 
@@ -1531,7 +1841,9 @@
       precio: precioTotalItem
     });
 
-    document.querySelectorAll('#seccion-crepas input[type="checkbox"]').forEach(c => c.checked = false);
+    document.querySelectorAll('#seccion-crepas input[type="checkbox"]').forEach(c => { c.checked = false; });
+    document.querySelectorAll('.especial-builder-panel').forEach(p => p.classList.remove("activo"));
+    CONFIG_CREPERIA.basesEspeciales.forEach(b => actualizarSubtotalEspecialVisual(b));
     renderCarrito();
   }
 
