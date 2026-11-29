@@ -982,6 +982,11 @@
           <div>Realiza tu transferencia con estos datos y envía tu comprobante por WhatsApp:</div>
 
           <div class="transfer-fila">
+            <span><b>Banco:</b> <span id="transfer-banco-txt">BBVA</span></span>
+            <button type="button" class="btn-copiar-dato" onclick="copiarDatoTransferencia('banco')">Copiar</button>
+          </div>
+
+          <div class="transfer-fila">
             <span><b>Nombre:</b> <span id="transfer-titular-txt">Evelin Alcantara Romero</span></span>
             <button type="button" class="btn-copiar-dato" onclick="copiarDatoTransferencia('titular')">Copiar</button>
           </div>
@@ -1045,6 +1050,7 @@
   const CLAVE_COCINA = "1234"; // <-- Cambia aquí la contraseña para entrar a cocina.html
 
   // Datos de cuenta para transferencia
+  const MP_BANCO = "BBVA";
   const MP_TITULAR = "Evelin Alcantara Romero";
   const MP_CLABE = "4152 3146 8467 4297";
 
@@ -1497,14 +1503,24 @@
   }
 
   function actualizarDatosTransferencia() {
+    document.getElementById('transfer-banco-txt').innerText = MP_BANCO;
     document.getElementById('transfer-titular-txt').innerText = MP_TITULAR;
     document.getElementById('transfer-clabe-txt').innerText = MP_CLABE;
     document.getElementById('transfer-monto-txt').innerText = `Total: $${obtenerTotalCarrito()}`;
   }
 
   function copiarDatoTransferencia(tipo) {
-    const valor = tipo === 'clabe' ? MP_CLABE.replace(/\s+/g, '') : MP_TITULAR;
-    const etiqueta = tipo === 'clabe' ? 'CLABE' : 'Nombre';
+    let valor = MP_TITULAR;
+    let etiqueta = 'Nombre';
+
+    if (tipo === 'clabe') {
+      valor = MP_CLABE.replace(/\s+/g, '');
+      etiqueta = 'CLABE';
+    } else if (tipo === 'banco') {
+      valor = MP_BANCO;
+      etiqueta = 'Banco';
+    }
+
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(valor).catch(() => {});
     }
@@ -1923,7 +1939,7 @@
 
     const detallePagoTexto = formaPago === "Efectivo"
       ? (pagoCon ? `Efectivo (paga con ${pagoCon})` : "Efectivo")
-      : `Transferencia (${MP_TITULAR} • CLABE ${MP_CLABE})`;
+      : `Transferencia (${MP_BANCO} • ${MP_TITULAR} • CLABE ${MP_CLABE})`;
 
     const bloquesDB = [resumenItems.join("\n")];
     if (tipoEntrega === "A domicilio" && direccion) {
