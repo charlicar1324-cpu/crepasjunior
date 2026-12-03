@@ -534,9 +534,17 @@
       border: 1.5px solid var(--borde-canela);
       border-radius: 9px;
       padding: 8px 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
+      line-height: 1.25;
       transition: all 0.15s ease;
+    }
+
+    .pago-pill small {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-top: 2px;
     }
 
     .pago-pill input:checked + span {
@@ -733,12 +741,20 @@
       flex-shrink: 0;
     }
 
+    .desglose-total {
+      text-align: right;
+      font-size: 0.9rem;
+      color: var(--texto-cacao);
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
     .total-txt {
       text-align: right;
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: #9a3412;
-      margin: 8px 0;
+      margin: 4px 0 8px;
     }
 
     .folio-aviso {
@@ -862,6 +878,7 @@
 
     <div class="acciones">
       <div class="resumen-lista" id="lista-pedidos">Aún no agregas productos ni crepas.</div>
+      <div class="desglose-total" id="desglose-pedido"></div>
       <div class="total-txt" id="total-pedido">Total: $0</div>
 
       <input type="text" id="cliente-nombre" placeholder="Tu nombre">
@@ -871,11 +888,11 @@
         <div class="pago-opciones">
           <label class="pago-pill">
             <input type="radio" name="tipo-entrega" value="A domicilio" checked onchange="toggleTipoEntrega()">
-            <span>🛵 A domicilio</span>
+            <span>🛵 A domicilio <small id="badge-costo-domicilio">(+$15)</small></span>
           </label>
           <label class="pago-pill">
             <input type="radio" name="tipo-entrega" value="Paso al puesto (Físico)" onchange="toggleTipoEntrega()">
-            <span>🏪 Físico</span>
+            <span>🏪 Físico <small>(Sin costo extra)</small></span>
           </label>
         </div>
       </div>
@@ -907,7 +924,7 @@
           <div>Realiza tu transferencia con estos datos y envía tu comprobante por WhatsApp:</div>
 
           <div class="transfer-fila">
-            <span><b>Banco:</b> <span id="transfer-banco-txt">Spin by Oxxo</span></span>
+            <span><b>Banco:</b> <span id="transfer-banco-txt">BBVA</span></span>
             <button type="button" class="btn-copiar-dato" onclick="copiarDatoTransferencia('banco')">Copiar</button>
           </div>
 
@@ -917,7 +934,7 @@
           </div>
 
           <div class="transfer-fila">
-            <span><b>CLABE:</b> <span id="transfer-clabe-txt">728969000192492910</span></span>
+            <span><b>CLABE:</b> <span id="transfer-clabe-txt">4152 3146 8467 4297</span></span>
             <button type="button" class="btn-copiar-dato" onclick="copiarDatoTransferencia('clabe')">Copiar</button>
           </div>
 
@@ -973,6 +990,7 @@
 
   const TELEFONO_NEGOCIO = "7299148122";
   const CLAVE_COCINA = "1234"; // <-- Cambia aquí la contraseña para entrar a cocina.html
+  const COSTO_DOMICILIO = 15; // <-- Costo extra por envío a domicilio
 
   // Datos de cuenta para transferencia
   const MP_BANCO = "Spin by Oxxo";
@@ -1071,6 +1089,8 @@
     renderColumnaSalada();
     renderColumnaDulce();
     bindEventosAderezos();
+    const badgeDom = document.getElementById('badge-costo-domicilio');
+    if (badgeDom) badgeDom.innerText = `(+$${COSTO_DOMICILIO})`;
   }
 
   function renderCatalogoProductos() {
@@ -1283,8 +1303,18 @@
     });
   }
 
-  function obtenerTotalCarrito() {
+  function obtenerSubtotalCarrito() {
     return carrito.reduce((acc, item) => acc + item.precio, 0);
+  }
+
+  function obtenerCostoEnvioActual() {
+    if (carrito.length === 0) return 0;
+    const tipoEntrega = document.querySelector('input[name="tipo-entrega"]:checked')?.value || "A domicilio";
+    return tipoEntrega === "A domicilio" ? COSTO_DOMICILIO : 0;
+  }
+
+  function obtenerTotalCarrito() {
+    return obtenerSubtotalCarrito() + obtenerCostoEnvioActual();
   }
 
   function actualizarDatosTransferencia() {
@@ -1369,6 +1399,7 @@
       dirInput.style.display = "none";
       mapaBox.style.display = "none";
     }
+    actualizarTotalesUI();
   }
 
   const LAT_INICIAL = 19.2826;
@@ -1676,30 +1707,46 @@
     renderCarrito();
   }
 
-  function renderCarrito() {
-    const contenedor = document.getElementById('lista-pedidos');
+  function actualizarTotalesUI() {
+    const desgloseEl = document.getElementById('desglose-pedido');
     const totalEl = document.getElementById('total-pedido');
+    const subtotal = obtenerSubtotalCarrito();
+    const envio = obtenerCostoEnvioActual();
+    const total = subtotal + envio;
 
     if (carrito.length === 0) {
-      contenedor.innerHTML = "Aún no agregas productos ni crepas.";
+      desgloseEl.innerHTML = "";
       totalEl.innerText = "Total: $0";
       actualizarDatosTransferencia();
       return;
     }
 
-    let total = 0;
-    contenedor.innerHTML = carrito.map((item, i) => {
-      total += item.precio;
-      return `
-        <div class="pedido-card">
-          <div>${item.textoVisual}</div>
-          <button class="btn-del" onclick="eliminarItem(${i})">X</button>
-        </div>
-      `;
-    }).join("");
-
+    if (envio > 0) {
+      desgloseEl.innerHTML = `Productos: $${subtotal} + Envío a domicilio: <b>$${envio}</b>`;
+    } else {
+      desgloseEl.innerHTML = `Productos: $${subtotal} (Paso al puesto: $0)`;
+    }
     totalEl.innerText = `Total: $${total}`;
     actualizarDatosTransferencia();
+  }
+
+  function renderCarrito() {
+    const contenedor = document.getElementById('lista-pedidos');
+
+    if (carrito.length === 0) {
+      contenedor.innerHTML = "Aún no agregas productos ni crepas.";
+      actualizarTotalesUI();
+      return;
+    }
+
+    contenedor.innerHTML = carrito.map((item, i) => `
+      <div class="pedido-card">
+        <div>${item.textoVisual}</div>
+        <button class="btn-del" onclick="eliminarItem(${i})">X</button>
+      </div>
+    `).join("");
+
+    actualizarTotalesUI();
   }
 
   async function enviarWhatsApp() {
@@ -1732,18 +1779,22 @@
     }
 
     const folio = "JC-" + Math.floor(100 + Math.random() * 900);
-    let total = 0;
-    let resumenItems = [];
+    const subtotalProductos = obtenerSubtotalCarrito();
+    const costoEnvio = tipoEntrega === "A domicilio" ? COSTO_DOMICILIO : 0;
+    const total = subtotalProductos + costoEnvio;
 
-    carrito.forEach((item, idx) => {
-      total += item.precio;
+    let resumenItems = carrito.map((item, idx) => {
       let textoLimpio = item.textoVisual.replace(/<[^>]*>/g, "").trim();
       const sufijoPrecio = `($${item.precio})`;
       if (textoLimpio.endsWith(sufijoPrecio)) {
         textoLimpio = textoLimpio.slice(0, -sufijoPrecio.length).trim();
       }
-      resumenItems.push(`${idx + 1}. ${textoLimpio} — $${item.precio}`);
+      return `${idx + 1}. ${textoLimpio} — $${item.precio}`;
     });
+
+    if (costoEnvio > 0) {
+      resumenItems.push(`Envío a domicilio — $${costoEnvio}`);
+    }
 
     const detallePagoTexto = formaPago === "Efectivo"
       ? (pagoCon ? `Efectivo (paga con ${pagoCon})` : "Efectivo")
@@ -1797,6 +1848,10 @@
     });
 
     mensaje += `==============================\n`;
+    mensaje += `*Subtotal productos:* $${subtotalProductos}\n`;
+    if (costoEnvio > 0) {
+      mensaje += `*Envío a domicilio:* $${costoEnvio}\n`;
+    }
     mensaje += `*TOTAL A COBRAR: $${total}*\n`;
 
     const url = `https://wa.me/${limpio}?text=${encodeURIComponent(mensaje)}`;
